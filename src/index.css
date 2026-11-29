@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-leaf: #1f4d2b;
+  --color-deepleaf: #12301a;
+  --color-pine: #0c2112;
+  --color-turmeric: #e3a81c;
+  --color-turmericlight: #f6c945;
+  --color-chilli: #b3261e;
+  --color-cream: #fbf5e6;
+  --color-creamdarker: #f3e8cf;
+  --color-ink: #1b1a17;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Manrope", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #e3a81c;
+  color: #12301a;
+}
+
+/* ---------- type scale ---------- */
+.font-display { font-family: var(--font-display); }
+.font-tamil { font-family: var(--font-tamil); }
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(2.9rem, 8.5vw, 7.2rem);
+}
+.display-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  font-size: clamp(2.1rem, 5vw, 3.9rem);
+}
+
+/* ---------- leaf pattern fallback ---------- */
+.leaf-pattern {
+  background-color: #1f4d2b;
+  background-image:
+    radial-gradient(ellipse 90px 32px at 20% 30%, rgba(227,168,28,0.16) 0, transparent 70%),
+    radial-gradient(ellipse 120px 40px at 80% 70%, rgba(255,255,255,0.07) 0, transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(65deg, rgba(0,0,0,0.14) 0 2px, transparent 2px 18px);
+}
+.leaf-vein {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23E3A81C' stroke-opacity='0.22' stroke-width='1.2'%3E%3Cpath d='M120 10 C 118 80, 118 160, 120 230'/%3E%3Cpath d='M120 60 L 70 35 M120 60 L 170 35 M120 100 L 60 70 M120 100 L 180 70 M120 140 L 62 112 M120 140 L 178 112 M120 180 L 72 155 M120 180 L 168 155'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* ---------- arches & masks ---------- */
+.arch { border-radius: 999px 999px 16px 16px; }
+.arch-sm { border-radius: 160px 160px 16px 16px; }
+.clip-leaf { clip-path: ellipse(72% 62% at 50% 42%); }
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- reveal defaults (JS enhances) ---------- */
+.reveal { opacity: 0; transform: translateY(28px); }
+.reveal.is-visible { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- split text ---------- */
+.split-line { display: block; overflow: hidden; }
+.split-inner { display: block; transform: translateY(110%); }
+.hero-ready .split-inner { transform: translateY(0); transition: transform 1s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  .split-inner { transform: none; }
+}
+
+/* ---------- misc ---------- */
+.text-stroke-cream {
+  -webkit-text-stroke: 1.5px rgba(251,245,230,.55);
+  color: transparent;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.snap-row { scroll-snap-type: x mandatory; }
+.snap-row > * { scroll-snap-align: start; }
+
+.warm-grade { filter: saturate(1.12) contrast(1.04) sepia(0.12); }
+.card-tilt { transform-style: preserve-3d; will-change: transform; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #e3a81c;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes floaty {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes pulseDot {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: .6; }
+}

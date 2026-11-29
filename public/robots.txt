@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bananaleaf-highland-trichy.example.com/sitemap.xml
